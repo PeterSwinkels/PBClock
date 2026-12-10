@@ -58,7 +58,7 @@ STATIC Seconds
          Seconds = (GetHours(Seconds) * CLNG(%SECONDSPERHOUR)) + (GetMinutes(Seconds) * %SECONDSPERMINUTE)
          IF GetMinutes(Seconds) = 59 THEN
             Seconds = GetHours(Seconds) * %SECONDSPERHOUR
-            IF GetHours(Seconds) = 11 THEN
+            IF GetHours(Seconds) = 23 THEN
                Seconds = 0
             ELSE
                Seconds = Seconds + %SECONDSPERHOUR
@@ -180,7 +180,7 @@ DIM Seconds AS DOUBLE
    DrawClock CurrentTime(%FALSE, %NONE, %NONE, %NONE)
 
    LOCATE (%CLOCKSIZE / 8) + 3, 1
-   PRINT "   PBClock v1.00 - by: Peter Swinkels, ***2025***"
+   PRINT "   PBClock v1.01 - by: Peter Swinkels, ***2025***"
    PRINT "   Press the a or A keys to quickly advance the time. Escape = quit"
 
    DO
@@ -191,11 +191,11 @@ DIM Seconds AS DOUBLE
          CASE "a", "A"
             Seconds = CurrentTime(%FALSE, %NONE, %NONE, %NONE)
             IF KeyCode$ = "A" THEN
-               IF GetHours(Seconds) = 11 THEN Seconds = 0 ELSE Seconds = Seconds + %SECONDSPERHOUR
+               IF GetHours(Seconds) = 23 THEN Seconds = 0 ELSE Seconds = Seconds + %SECONDSPERHOUR
             ELSE
                IF GetMinutes(Seconds) = 59 THEN
                   Seconds = GetHours(Seconds) * CLNG(%SECONDSPERHOUR)
-                  IF GetHours(Seconds) = 11 THEN Seconds = 0 ELSE Seconds = Seconds + %SECONDSPERHOUR
+                  IF GetHours(Seconds) = 23 THEN Seconds = 0 ELSE Seconds = Seconds + %SECONDSPERHOUR
                ELSE
                   Seconds = Seconds + %SECONDSPERMINUTE
                END IF
